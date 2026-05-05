@@ -62,10 +62,10 @@ function Landing() {
               You don't need motivation. You need clarity.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Button onClick={() => setTestOpen(true)} size="lg" className="h-13 px-7 bg-gradient-cta text-cta-foreground rounded-2xl shadow-glow hover:opacity-95 text-base">
+              <Button onClick={() => setTestOpen(true)} size="lg" className="h-12 px-7 bg-gradient-cta text-cta-foreground rounded-2xl shadow-glow hover:opacity-95 text-base">
                 Take Free Stress Test <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
-              <Button onClick={() => openBook(false)} size="lg" variant="outline" className="h-13 px-7 rounded-2xl text-base border-foreground/15 hover:bg-card">
+              <Button onClick={() => openBook(false)} size="lg" variant="outline" className="h-12 px-7 rounded-2xl text-base border-foreground/15 hover:bg-card">
                 Book Free Call
               </Button>
             </div>
@@ -198,10 +198,10 @@ function Landing() {
           </h2>
           <p className="mt-4 text-foreground/70 text-lg">Start with whichever feels easier. Both take less than 15 minutes.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-            <Button onClick={() => setTestOpen(true)} size="lg" className="h-13 px-7 bg-gradient-cta text-cta-foreground rounded-2xl shadow-glow text-base">
+            <Button onClick={() => setTestOpen(true)} size="lg" className="h-12 px-7 bg-gradient-cta text-cta-foreground rounded-2xl shadow-glow text-base">
               Take Free Stress Test
             </Button>
-            <Button onClick={() => openBook(false)} size="lg" variant="outline" className="h-13 px-7 rounded-2xl text-base">
+            <Button onClick={() => openBook(false)} size="lg" variant="outline" className="h-12 px-7 rounded-2xl text-base">
               Book Free Call
             </Button>
           </div>
@@ -220,7 +220,7 @@ function Landing() {
 
       {/* Sticky mobile CTA */}
       <div className="sm:hidden fixed bottom-4 left-4 right-4 z-30">
-        <Button onClick={() => openBook(false)} className="w-full h-13 bg-gradient-cta text-cta-foreground rounded-2xl shadow-glow text-base font-semibold">
+        <Button onClick={() => openBook(false)} className="w-full h-12 bg-gradient-cta text-cta-foreground rounded-2xl shadow-glow text-base font-semibold">
           Book Free Call <ArrowRight className="w-4 h-4 ml-1" />
         </Button>
       </div>
