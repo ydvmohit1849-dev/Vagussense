@@ -56,7 +56,7 @@ function Landing() {
               <Sparkles className="w-3.5 h-3.5 text-cta" /> Made for ages 16–25
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-              Feeling mentally drained, stuck, or <span className="bg-gradient-cta bg-clip-text text-transparent">not yourself?</span>
+              Feeling mentally drained, stuck, or <span className="bg-gradient-cta bg-clip-text text-transparent inline-block pb-1">not yourself?</span>
             </h1>
             <p className="text-lg sm:text-xl text-foreground/70 max-w-xl">
               You don't need motivation. You need clarity.
