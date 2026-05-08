@@ -1,5 +1,11 @@
 import { useState, useEffect } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -9,7 +15,12 @@ import { z } from "zod";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please share your name").max(80),
-  phone: z.string().trim().min(7, "Enter a valid phone number").max(20).regex(/^[0-9+\-\s()]+$/, "Only numbers and + - ( ) allowed"),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Enter a valid phone number")
+    .max(20)
+    .regex(/^[0-9+\-\s()]+$/, "Only numbers and + - ( ) allowed"),
   email: z.string().trim().email("Enter a valid email").max(255),
   reason: z.string().trim().max(1000).optional().or(z.literal("")),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
@@ -29,7 +40,10 @@ export function ConsultationDialog({ open, onOpenChange, prefilledFromQuiz }: Pr
 
   useEffect(() => {
     if (open && prefilledFromQuiz) {
-      setForm((f) => ({ ...f, reason: f.reason || "I took the stress test and want to understand my results better." }));
+      setForm((f) => ({
+        ...f,
+        reason: f.reason || "I took the stress test and want to understand my results better.",
+      }));
     }
   }, [open, prefilledFromQuiz]);
 
@@ -38,7 +52,9 @@ export function ConsultationDialog({ open, onOpenChange, prefilledFromQuiz }: Pr
     const result = schema.safeParse(form);
     if (!result.success) {
       const errs: Record<string, string> = {};
-      result.error.issues.forEach((i) => { errs[i.path[0] as string] = i.message; });
+      result.error.issues.forEach((i) => {
+        errs[i.path[0] as string] = i.message;
+      });
       setErrors(errs);
       return;
     }
@@ -81,40 +97,85 @@ export function ConsultationDialog({ open, onOpenChange, prefilledFromQuiz }: Pr
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4 bg-card">
             <div className="space-y-1.5">
               <Label htmlFor="name">Your name</Label>
-              <Input id="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Clara" maxLength={80} />
+              <Input
+                id="name"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Clara"
+                maxLength={80}
+              />
               {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label htmlFor="phone">Phone</Label>
-                <Input id="phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 90000 00000" maxLength={20} />
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  placeholder="+91 90000 00000"
+                  maxLength={20}
+                />
                 {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" maxLength={255} />
+                <Input
+                  id="email"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.com"
+                  maxLength={255}
+                />
                 {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
               </div>
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="reason" className="flex items-center gap-1.5">
-                Why do you want to book this call? <span className="text-xs text-muted-foreground">(optional)</span>
+                Why do you want to book this call?{" "}
+                <span className="text-xs text-muted-foreground">(optional)</span>
               </Label>
               <Textarea
                 id="reason"
                 rows={4}
                 value={form.reason}
                 onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                placeholder={"Just tell me what's been on your mind lately…\nMaybe you've been overthinking, feeling stressed, or just stuck — anything you feel like sharing."}
+                placeholder={
+                  "Just tell me what's been on your mind lately…\nMaybe you've been overthinking, feeling stressed, or just stuck — anything you feel like sharing."
+                }
                 maxLength={1000}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="notes">Notes <span className="text-xs text-muted-foreground">(optional)</span></Label>
-              <Input id="notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Anything else?" maxLength={500} />
+              <Label htmlFor="notes">
+                Notes <span className="text-xs text-muted-foreground">(optional)</span>
+              </Label>
+              <Input
+                id="notes"
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                placeholder="Anything else?"
+                maxLength={500}
+              />
             </div>
-            <Button type="submit" disabled={loading} className="w-full h-12 text-base bg-gradient-cta text-cta-foreground hover:opacity-95 shadow-glow rounded-xl">
-              {loading ? <><Loader2 className="w-4 h-4 animate-spin mr-2" />Sending…</> : <><Sparkles className="w-4 h-4 mr-2" />Book my free call</>}
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 text-base bg-gradient-cta text-cta-foreground hover:opacity-95 shadow-glow rounded-xl"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Book my free call
+                </>
+              )}
             </Button>
             <p className="text-xs text-center text-muted-foreground">You're not alone in this.</p>
           </form>
