@@ -15,4 +15,12 @@ export default defineConfig({
     tailwindcss(),
     tsConfigPaths(),
   ],
+  build: {
+    rollupOptions: {
+      onwarn(warning, warn) {
+        if (warning.message.includes('Module level directives cause errors when bundled')) return;
+        warn(warning);
+      }
+    }
+  }
 })
