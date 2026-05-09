@@ -1,5 +1,4 @@
 {
-  "buildCommand": "vite build",
-  "outputDirectory": ".output",
+  "buildCommand": "bun run build",
   "installCommand": "bun install"
 }

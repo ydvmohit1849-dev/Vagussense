@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [
     TanStackRouterVite(),
     tanstackStart(),
-    nitro(),
+    nitro({ preset: 'vercel' }),
     react(),
     tailwindcss(),
     tsConfigPaths(),
