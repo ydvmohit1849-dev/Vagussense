@@ -8,7 +8,13 @@ import tsConfigPaths from 'vite-tsconfig-paths'
 export default defineConfig({
   plugins: [
     TanStackRouterVite({ enableRouteGeneration: false }),
-    tanstackStart(),
+    tanstackStart({
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+      },
+    }),
     react(),
     tailwindcss(),
     tsConfigPaths(),
