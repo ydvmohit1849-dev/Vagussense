@@ -10,7 +10,9 @@ export default defineConfig({
     TanStackRouterVite({ enableRouteGeneration: false }),
     tanstackStart({
       prerender: {
-        enabled: false,
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
       },
     }),
     react(),
