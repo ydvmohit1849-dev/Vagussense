@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -12,29 +12,64 @@ import { ArrowRight, Sparkles, RotateCcw } from "lucide-react";
 
 const QUESTIONS = [
   {
-    q: "How often do you feel mentally drained for no clear reason?",
-    o: ["Rarely", "Sometimes", "Often", "Almost daily"],
-  },
-  { q: "How well are you sleeping these days?", o: ["Great", "Okay", "Restless", "Barely"] },
-  {
-    q: "How often does overthinking get in the way of decisions?",
-    o: ["Rarely", "Sometimes", "Often", "Constantly"],
+    q: "How often do you experience physical signs of stress (e.g., rapid heart rate, muscle tension, shallow breathing) even when there is no immediate threat?",
+    o: ["Rarely / Never", "Sometimes / Mildly", "Often / Noticeably", "Almost Constantly"],
   },
   {
-    q: "Can you focus on one task for 25 minutes?",
-    o: ["Easily", "Mostly", "Struggle", "Almost never"],
+    q: "How frequently do you experience sudden dizziness, lightheadedness, or brief heart-racing when standing up quickly after sitting or lying down?",
+    o: ["Almost never", "Occasionally", "Frequently", "Daily or multiple times"],
   },
   {
-    q: "How do you feel about the next 3 months?",
-    o: ["Excited", "Hopeful", "Unclear", "Overwhelmed"],
+    q: "How often do you experience digestive discomfort, butterflies, or a tight/empty feeling in your stomach when facing mild pressure?",
+    o: ["Almost never", "Occasionally under stress", "Frequently / Distressing", "Almost daily"],
   },
   {
-    q: "When something upsets you, how long does it linger?",
-    o: ["Minutes", "A few hours", "A day or two", "Days"],
+    q: "Do you find yourself experiencing sudden hot flashes, cold sweats, or unusually cold hands and feet when feeling mentally pressured?",
+    o: ["Rarely / Never", "Mildly or occasionally", "Moderately / Noticeably", "Severely and frequently"],
   },
   {
-    q: "How often do you feel 'stuck' but want to improve?",
-    o: ["Rarely", "Sometimes", "Often", "All the time"],
+    q: "When you sleep, does your body feel like it actually recovers and relaxes, or do you wake up feeling tense and unrefreshed?",
+    o: ["Rested & fully recovered", "Slightly unrefreshed", "Wake up physically tense", "Constantly exhausted"],
+  },
+  {
+    q: "How long does it typically take for your mind and body to 'shut down' and allow you to fall asleep once your head hits the pillow?",
+    o: ["Under 15 minutes", "15 to 30 minutes", "30 to 60 minutes", "Over an hour"],
+  },
+  {
+    q: "If you take a 10-minute break during a demanding day, can you consciously relax your muscles and slow your breathing, or does your body remain 'on guard'?",
+    o: ["Easily relax", "Relax with effort", "Struggle to relax", "Unable to slow down"],
+  },
+  {
+    q: "How frequently does your mind 'spin' with uncontrollable worry or repetitive thoughts, making it hard to disconnect or focus?",
+    o: ["Rarely / Manageable", "Occasionally distracting", "Frequently overwhelming", "Constantly spinning"],
+  },
+  {
+    q: "To what extent does mental fatigue make simple, everyday decisions (e.g., choosing what to eat or wear) feel incredibly exhausting?",
+    o: ["Not at all", "Mildly / Occasionally", "Moderately / Often", "Severely / Almost always"],
+  },
+  {
+    q: "How sensitive are you to sensory stimuli (e.g., bright lights, sudden loud noises, crowded spaces), feeling easily irritated or overwhelmed by them?",
+    o: ["Normal threshold", "Slightly sensitive", "Moderately overwhelmed", "Highly hyper-reactive"],
+  },
+  {
+    q: "When triggered by a setback or stressful event, how long does your body remain in a state of high alarm before you can fully calm down?",
+    o: ["Minutes (Rapid recovery)", "A few hours", "A full day", "Multiple days"],
+  },
+  {
+    q: "How quickly do you find yourself reacting with irritability, frustration, or emotional sensitivity to minor inconveniences?",
+    o: ["Rarely reactive", "Occasionally reactive", "Frequently reactive", "Almost instantly triggered"],
+  },
+  {
+    q: "How often do you experience 'brain fog,' mental detachment, or a feeling of being completely 'numb' or operating on autopilot?",
+    o: ["Rarely / Never", "Mildly during heavy stress", "Moderate fog / Hard to focus", "Severe numbness / Shutdown"],
+  },
+  {
+    q: "To what extent do you feel that your overall capacity to handle daily demands is completely depleted (operating on survival mode)?",
+    o: ["Capable and resilient", "Somewhat stretched", "Operating in survival mode", "Completely burned out"],
+  },
+  {
+    q: "How often do you catch yourself clenching your jaw, grinding your teeth, or elevating your shoulders during tasks or when resting?",
+    o: ["Rarely", "Occasionally", "Frequently", "Constantly"],
   },
 ];
 
@@ -66,16 +101,36 @@ export function StressTestDialog({ open, onOpenChange, onBookCall }: Props) {
   const level = pct < 35 ? "Low" : pct < 65 ? "Moderate" : "High";
   const insight =
     level === "Low"
-      ? "You're holding it together well. Small habits are protecting your peace — keep nurturing them."
+      ? "Resilient Autonomic Tone. Your parasympathetic system (vagal brake) is functioning effectively. Your body is successfully downregulating stress and maintaining homeostasis. Keep nurturing your nervous system."
       : level === "Moderate"
-        ? "You're carrying more than you realize. The mental load is real, but it's workable with the right clarity."
-        : "Your mind has been running a marathon. This is a signal — not a verdict. Let's slow it down together.";
+        ? "Sympathetic Dominance. Your nervous system is spending too much time in a high-arousal (fight-or-flight) state. The mental fatigue and somatic signals indicate your 'vagal brake' is struggling to slow down the stress response. You are operating near capacity."
+        : "Autonomic Depletion / Dorsal Vagal Shutdown. Your nervous system is stuck in chronic hyper-arousal or shifting into a survival 'freeze' response (dissociation, deep fatigue, brain fog). Your autonomic reserves are depleted, and your body is calling for immediate recovery.";
   const action =
     level === "Low"
-      ? "Try a 5-minute 'mind dump' tonight — write every thought without filter."
+      ? "Try a 4-7-8 breathing exercise tonight to further strengthen your vagal tone."
       : level === "Moderate"
-        ? "Pick ONE worry tomorrow and ask: 'Is this in my control?' Act only on the yes."
-        : "Tonight, do nothing productive for 30 minutes. Just rest. Healing starts with permission.";
+        ? "Engage in a 5-minute somatic shake-off or a warm compress on your neck to stimulate your vagus nerve tonight."
+        : "Lie down in a quiet room, place a cool, damp cloth over your eyes, and practice slow, prolonged exhalations for 10 minutes. Give your nervous system permission to rest.";
+
+  useEffect(() => {
+    if (step === QUESTIONS.length && answers.length === QUESTIONS.length) {
+      fetch('https://connect.pabbly.com/webhook-listener/webhook/IjU3NjIwNTY0MDYzMzA0Mzc1MjZmNTUzZCI_3D_pc/IjU3NjcwNTZlMDYzMzA0MzQ1MjY0NTUzNTUxMzAi_pc', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          source: 'stress_test_quiz',
+          answers,
+          score,
+          percentage: pct,
+          level,
+          insight,
+          action,
+        }),
+      }).catch((error) => console.error('Quiz submission error:', error));
+    }
+  }, [step, answers, score, pct, level, insight, action]);
 
   const progress = step < QUESTIONS.length ? (step / QUESTIONS.length) * 100 : 100;
 

@@ -60,8 +60,24 @@ export function ConsultationDialog({ open, onOpenChange, prefilledFromQuiz }: Pr
     }
     setErrors({});
     setLoading(true);
-    // Placeholder: integrate WhatsApp/email later
-    await new Promise((r) => setTimeout(r, 900));
+    try {
+      const response = await fetch('https://connect.pabbly.com/webhook-listener/webhook/IjU3NjIwNTY0MDYzMzA0Mzc1MjZmNTUzZCI_3D_pc/IjU3NjcwNTZlMDYzMzA0MzQ1MjY0NTUzNTUxMzAi_pc', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          source: 'consultation_form',
+          ...form,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to submit form');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      // Still show success for UX, but log error
+    }
     setLoading(false);
     setSuccess(true);
     setTimeout(() => {

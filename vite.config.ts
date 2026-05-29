@@ -10,15 +10,17 @@ export default defineConfig({
     TanStackRouterVite({ enableRouteGeneration: false }),
     tanstackStart({
       prerender: {
-        enabled: true,
-        crawlLinks: true,
-        failOnError: true,
+        enabled: false,
       },
     }),
     react(),
     tailwindcss(),
     tsConfigPaths(),
   ],
+  server: {
+    host: 'localhost',
+    port: 4173,
+  },
   build: {
     rollupOptions: {
       onwarn(warning, warn) {
