@@ -31,3 +31,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local / temporary tools & browser debug profiles
+tmp_user_data/
+debug_browser.*
+cloudinary-onboarding.js
+

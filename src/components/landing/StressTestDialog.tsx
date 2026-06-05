@@ -77,9 +77,10 @@ interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
   onBookCall: () => void;
+  onComplete?: (percentage: number) => void;
 }
 
-export function StressTestDialog({ open, onOpenChange, onBookCall }: Props) {
+export function StressTestDialog({ open, onOpenChange, onBookCall, onComplete }: Props) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
 
@@ -95,25 +96,60 @@ export function StressTestDialog({ open, onOpenChange, onBookCall }: Props) {
     else setStep(QUESTIONS.length); // results
   };
 
-  const score = answers.reduce((a, b) => a + b, 0);
-  const max = QUESTIONS.length * 3;
+  const weights = [
+    1.0, // Q1: Rapid heart rate
+    1.0, // Q2: Dizziness
+    1.0, // Q3: Digestive discomfort
+    1.0, // Q4: Hot flashes, cold hands/feet
+    1.6, // Q5: Sleep Problems (was 1.3x)
+    1.0, // Q6: Time to fall asleep
+    1.8, // Q7: Difficulty Relaxing (was 1.4x)
+    1.7, // Q8: Constant Worry (was 1.3x)
+    1.0, // Q9: Decision fatigue
+    1.0, // Q10: Sensory sensitivity
+    1.0, // Q11: Setback recovery (was 1.4x)
+    1.4, // Q12: Irritability (was 1.0x)
+    1.0, // Q13: Brain fog
+    1.7, // Q14: Feeling Overwhelmed (was 1.5x)
+    1.0, // Q15: Jaw clenching
+  ];
+
+  const score = answers.reduce((sum, val, idx) => sum + val * (weights[idx] ?? 1.0), 0);
+  const max = 18.2 * 3; // 54.6 (max weighted score)
   const pct = Math.round((score / max) * 100);
-  const level = pct < 35 ? "Low" : pct < 65 ? "Moderate" : "High";
-  const insight =
-    level === "Low"
-      ? "Resilient Autonomic Tone. Your parasympathetic system (vagal brake) is functioning effectively. Your body is successfully downregulating stress and maintaining homeostasis. Keep nurturing your nervous system."
-      : level === "Moderate"
-        ? "Sympathetic Dominance. Your nervous system is spending too much time in a high-arousal (fight-or-flight) state. The mental fatigue and somatic signals indicate your 'vagal brake' is struggling to slow down the stress response. You are operating near capacity."
-        : "Autonomic Depletion / Dorsal Vagal Shutdown. Your nervous system is stuck in chronic hyper-arousal or shifting into a survival 'freeze' response (dissociation, deep fatigue, brain fog). Your autonomic reserves are depleted, and your body is calling for immediate recovery.";
-  const action =
-    level === "Low"
-      ? "Try a 4-7-8 breathing exercise tonight to further strengthen your vagal tone."
-      : level === "Moderate"
-        ? "Engage in a 5-minute somatic shake-off or a warm compress on your neck to stimulate your vagus nerve tonight."
-        : "Lie down in a quiet room, place a cool, damp cloth over your eyes, and practice slow, prolonged exhalations for 10 minutes. Give your nervous system permission to rest.";
+
+  let level = "";
+  let insight = "";
+  let action = "";
+
+  if (pct <= 24) {
+    level = "Excellent Recovery";
+    insight = "Resilient Autonomic Tone. Your parasympathetic system (vagal brake) is functioning effectively. Your body is successfully downregulating stress and maintaining homeostasis. Keep nurturing your nervous system.";
+    action = "Try a 4-7-8 breathing exercise tonight to further strengthen your vagal tone.";
+  } else if (pct <= 44) {
+    level = "Mild Stress";
+    insight = "Sympathetic Dominance. Your nervous system is spending too much time in a high-arousal (fight-or-flight) state. The mental fatigue and somatic signals indicate your 'vagal brake' is struggling to slow down the stress response. You are operating near capacity.";
+    action = "Engage in a 5-minute somatic shake-off or a warm compress on your neck to stimulate your vagus nerve tonight.";
+  } else if (pct <= 64) {
+    level = "Moderate Stress";
+    insight = "Sympathetic Dominance. Your nervous system is spending too much time in a high-arousal (fight-or-flight) state. The mental fatigue and somatic signals indicate your 'vagal brake' is struggling to slow down the stress response. You are operating near capacity.";
+    action = "Engage in a 5-minute somatic shake-off or a warm compress on your neck to stimulate your vagus nerve tonight.";
+  } else if (pct <= 84) {
+    level = "High Stress";
+    insight = "Autonomic Depletion / Dorsal Vagal Shutdown. Your nervous system is stuck in chronic hyper-arousal or shifting into a survival 'freeze' response (dissociation, deep fatigue, brain fog). Your reserves are depleted, and your body is calling for immediate recovery.";
+    action = "Lie down in a quiet room, place a cool, damp cloth over your eyes, and practice slow, prolonged exhalations for 10 minutes. Give your nervous system permission to rest.";
+  } else {
+    level = "Severe Burnout Risk";
+    insight = "Autonomic Depletion / Dorsal Vagal Shutdown. Your nervous system is stuck in chronic hyper-arousal or shifting into a survival 'freeze' response (dissociation, deep fatigue, brain fog). Your reserves are depleted, and your body is calling for immediate recovery.";
+    action = "Lie down in a quiet room, place a cool, damp cloth over your eyes, and practice slow, prolonged exhalations for 10 minutes. Give your nervous system permission to rest.";
+  }
 
   useEffect(() => {
     if (step === QUESTIONS.length && answers.length === QUESTIONS.length) {
+      if (onComplete) {
+        onComplete(pct);
+      }
+      
       fetch('https://connect.pabbly.com/webhook-listener/webhook/IjU3NjMwNTZkMDYzNjA0MzE1MjZmNTUzMiI_3D_pc/IjU3NjcwNTZlMDYzZTA0MzI1MjY4NTUzYzUxMzUi_pc', {
         method: 'POST',
         headers: {
@@ -130,7 +166,7 @@ export function StressTestDialog({ open, onOpenChange, onBookCall }: Props) {
         }),
       }).catch((error) => console.error('Quiz submission error:', error));
     }
-  }, [step, answers, score, pct, level, insight, action]);
+  }, [step, answers, score, pct, level, insight, action, onComplete]);
 
   const progress = step < QUESTIONS.length ? (step / QUESTIONS.length) * 100 : 100;
 
